@@ -1,0 +1,22 @@
+class Solution {
+    public List<String> letterCombinations(String digits) {
+        List<String> ans = new ArrayList<>();
+        if (digits.isEmpty()) return ans;
+        String[] map = {
+            "", "", "abc", "def", "ghi",
+            "jkl", "mno", "pqrs", "tuv", "wxyz"
+        };
+        ans.add("");
+        for (char d : digits.toCharArray()) {
+            String letters = map[d - '0'];
+            List<String> next = new ArrayList<>();
+            for (String prefix : ans) {
+                for (char ch : letters.toCharArray()) {
+                    next.add(prefix + ch);
+                }
+            }
+            ans = next;
+        }
+        return ans;
+    }
+}
